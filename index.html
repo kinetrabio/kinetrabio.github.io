@@ -18,6 +18,7 @@
     --label:   #C8D8E8;
     --dim:     #8BAFC8;
     --warn:    #EAB308;
+    --crit:    #E53E3E;
   }
 
   html { scroll-behavior: smooth; }
@@ -186,14 +187,14 @@
   }
   .pdi-number {
     font-size: 80px; font-weight: 300;
-    color: var(--warn); line-height: 1;
+    color: var(--crit); line-height: 1;
     letter-spacing: -3px; margin-bottom: 8px;
   }
   .pdi-number span { font-size: 24px; color: var(--dim); }
   .pdi-label {
     font-family: 'DM Mono', monospace;
     font-size: 11px; letter-spacing: 2px;
-    color: var(--warn); font-weight: 500; margin-bottom: 4px;
+    color: var(--crit); font-weight: 500; margin-bottom: 4px;
   }
   .pdi-sublabel { font-size: 12px; color: var(--dim); }
   .pdi-bar-wrap { margin-top: 20px; width: 100%; }
@@ -201,8 +202,8 @@
     background: var(--card); border-radius: 3px;
     height: 6px; position: relative; overflow: hidden;
   }
-  .pdi-bar-base { position: absolute; left: 0; top: 0; height: 100%; width: 20%; background: var(--dim); opacity: 0.4; }
-  .pdi-bar-current { position: absolute; left: 0; top: 0; height: 100%; width: 75%; background: var(--warn); }
+  .pdi-bar-base { position: absolute; left: 0; top: 0; height: 100%; width: 18%; background: var(--dim); opacity: 0.4; }
+  .pdi-bar-current { position: absolute; left: 0; top: 0; height: 100%; width: 72%; background: var(--crit); }
   .pdi-bar-labels {
     display: flex; justify-content: space-between;
     font-size: 11px; color: var(--dim); margin-top: 6px;
@@ -225,6 +226,7 @@
     padding: 8px 0; border-bottom: 1px solid var(--border);
   }
   .apq-entry:last-child { border-bottom: none; }
+  .apq-pass.apq-fail { color: var(--crit); }
   .apq-entry-name { font-size: 12px; color: var(--text); font-weight: 500; }
   .apq-entry-meta { font-size: 11px; color: var(--dim); margin-top: 2px; }
   .apq-pass {
@@ -284,6 +286,7 @@
     .nav-links { display: none; }
     section { padding: 60px 20px; }
     .hero { padding: 100px 20px 60px; }
+    .hero-headline span { white-space: normal !important; }
     .three-col { grid-template-columns: 1fr; }
     .modules-grid { grid-template-columns: repeat(2,1fr); }
     .pdi-callout { grid-template-columns: 1fr; }
@@ -293,6 +296,21 @@
     footer { flex-direction: column; gap: 16px; text-align: center; }
     .footer-note { text-align: center; }
   }
+
+    /* Four-state PDI panel -- D-06, 2026-12-02. The STATE leads; the index is a
+       labelled reference figure beneath it, with the engine's own saturation notice. */
+    .pdi-state{font-family:'DM Mono',monospace;font-size:40px;line-height:1;font-weight:500;
+      color:#ef4444;letter-spacing:2px;margin:6px 0 10px;}
+    .pdi-basis{font-size:12px;color:var(--label);line-height:1.6;margin-bottom:16px;}
+    .pdi-cutoffs{font-family:'DM Mono',monospace;color:var(--dim);font-size:11px;}
+    .pdi-ref{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+      padding-top:14px;border-top:1px solid rgba(255,255,255,.10);}
+    .pdi-ref-num{font-family:'DM Mono',monospace;font-size:22px;color:var(--dim);}
+    .pdi-ref-num span{font-size:13px;}
+    .pdi-ref-note{font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;}
+    .pdi-sat{margin-top:12px;font-size:11.5px;line-height:1.65;color:var(--dim);
+      border-left:2px solid rgba(239,68,68,.45);padding-left:10px;}
+    .pdi-prior{margin-top:12px;font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;line-height:1.6;}
 </style>
 </head>
 <body>
@@ -314,7 +332,7 @@
 <div class="hero">
   <div class="hero-eyebrow">Kinetra Bio &middot; Bioprocess Intelligence</div>
   <h1 class="hero-headline">See the excursion <span style="white-space:nowrap;">before it becomes <span style="color:#E53E3E;font-weight:500;">the DEVIATION</span></span></h1>
-  <p class="hero-sub">Real-time deviation detection, intervention intelligence, and adaptive process qualification &mdash; for mammalian, microbial, and cell therapy manufacturing.</p>
+  <p class="hero-sub">Real-time deviation detection, intervention intelligence, and self-checking alert rules &mdash; for mammalian, microbial, and cell therapy manufacturing.</p>
   <div class="hero-actions">
     <a href="#engage" class="btn-primary">Request Validation Engagement</a>
     <a href="#platform" class="btn-secondary">See the platform</a>
@@ -328,18 +346,18 @@
 <section id="platform">
   <div class="section-label">The platform</div>
   <h2 class="section-headline">The data is faster<br>than you are. <strong>Kinetra closes that gap.</strong></h2>
-  <p class="section-body">Kinetra Engine reads your process data against your golden batch and fires &mdash; before thresholds breach, before cascades begin. Specific intervention recommendations. Organism-specific failure mode logic. Process Deviation Index updated in real time.</p>
+  <p class="section-body">Kinetra Engine reads your process data against your golden batch and can surface a deviation before absolute limits are crossed. Specific intervention recommendations. Organism-specific failure mode logic. Process Deviation Index updated in real time.</p>
 
   <div class="three-col">
     <div class="col-card">
       <div class="col-icon">01 &middot; DETECT</div>
-      <div class="col-title">Three-layer detection</div>
-      <div class="col-body">Divergence from golden batch fires first &mdash; before any threshold is breached. Warn and critical layers follow with specific targets and escalation paths.</div>
+      <div class="col-title">Four-layer detection, plus cross-parameter coupling</div>
+      <div class="col-body">Kinetra scores divergence from your golden batch, so a deviation can be surfaced before any absolute limit is crossed. Warn and critical layers follow with specific targets and escalation paths. Demonstrated on synthetic and published test data; not yet validated on site data.</div>
     </div>
     <div class="col-card">
       <div class="col-icon">02 &middot; INTERPRET</div>
       <div class="col-title">Process Deviation Index</div>
-      <div class="col-body">Evidence-weighted risk scoring by organism and run stage. Literature-calibrated baselines. Facility-calibrated during the validation engagement. Not a black box.</div>
+      <div class="col-body">Evidence-weighted risk scoring by organism and run stage. Every input is visible. Not a black box.</div>
     </div>
     <div class="col-card">
       <div class="col-icon">03 &middot; ACT</div>
@@ -355,7 +373,7 @@
 <section id="modules">
   <div class="section-label">Process modules</div>
   <h2 class="section-headline">Seven organism modules.<br><strong>One engine.</strong></h2>
-  <p class="section-body">Each module carries organism-specific failure mode logic, threshold detection, and golden batch comparison. CHO Fed-Batch, E. Coli, and Pichia Pastoris modules carry independent FP/TP validation against published in vitro datasets.</p>
+  <p class="section-body">Each module carries organism-specific failure mode logic, threshold detection, and golden batch comparison.</p>
 
   <div class="modules-grid">
     <div class="module-chip">
@@ -407,38 +425,33 @@
 <!-- PDI -->
 <section>
   <div class="section-label">Process Deviation Index</div>
-  <h2 class="section-headline">Not a black box.<br><strong>Every number has a source.</strong></h2>
-  <p class="section-body">The PDI is an evidence-weighted risk score &mdash; not a probability claim. Literature-calibrated baselines. Facility-calibrated during the validation engagement. Transparent evidence list. Every item that drives the index is visible and auditable.</p>
+  <h2 class="section-headline">Not a black box.<br><strong>Every number is shown with where it came from.</strong></h2>
+  <p class="section-body">The PDI is an evidence-weighted risk score &mdash; not a probability claim. Transparent evidence list. Every item that drives the index is visible and auditable. Including where that source is an expert setting rather than a published value.</p>
 
   <div class="pdi-callout">
     <div class="pdi-score">
       <div class="pdi-label">PROCESS DEVIATION INDEX</div>
-      <div class="pdi-number">75<span>/100</span></div>
-      <div class="pdi-sublabel">ELEVATED &middot; Bacillus &middot; Hour 28 of 36 &middot; Late stage</div>
-      <div class="pdi-bar-wrap">
-        <div class="pdi-bar-track">
-          <div class="pdi-bar-base"></div>
-          <div class="pdi-bar-current"></div>
-        </div>
-        <div class="pdi-bar-labels">
-          <span>Literature baseline: 20</span>
-          <span>Evidence-weighted: 75</span>
-        </div>
+      <div class="pdi-state">CRITICAL</div>
+      <div class="pdi-sublabel">Bacillus &middot; Hour 36 &middot; terminal stage &middot; 12&times; evidence weight</div>
+      <div class="pdi-basis">CRITICAL set by evidence weight 12&times; &mdash; a critical alert with extreme divergence, or two independent critical signals<br><span class="pdi-cutoffs">cut-offs 2.2&times; / 3.8&times; / 6&times; &middot; baseline-independent</span></div>
+      <div class="pdi-ref">
+        <span class="pdi-ref-num">100<span>/100</span></span>
+        <span class="pdi-ref-note">Index 0&ndash;100 &middot; 0 = no evidence &middot; reference figure</span>
       </div>
+      <div class="pdi-sat">&#9888; Index saturated &mdash; severity not graded above this point. Evidence score 20.2 has reached the likelihood cap (12&times;), so a more severe run would show the same number. Rank by the alert list and the evidence items.</div>
+      <div class="pdi-prior">Prior 18% &middot; posterior 72% of 72% attainable &middot; expert-set, not calibrated to this site</div>
     </div>
     <div>
       <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--accent);letter-spacing:2px;margin-bottom:14px;">EVIDENCE DRIVING INDEX</div>
       <div style="font-size:13px;color:var(--label);line-height:2;">
-        › Critical alert active (2)<br>
-        › Warning alert active (2)<br>
-        › Divergence &gt;100% from golden batch &mdash; extreme<br>
-        › Multiple parameters diverging (6)<br>
-        › Sporulation index elevated<br>
-        › Glucose approaching sporulation trigger
+        › Sporulation critically elevated (&gt;15%) &mdash; primary signal<br>
+        › Protease critically elevated (&gt;1.2 U/mL)<br>
+        › Critical alert active &mdash; not present in reference batch (2)<br>
+        › Divergence &gt;100% from reference batch &mdash; extreme
       </div>
       <div style="margin-top:16px;font-size:12px;color:var(--dim);font-family:'DM Mono',monospace;">
-        Evidence weight: 12x &middot; Literature-calibrated<br>
-        Facility-calibrated during validation engagement
+        Full evidence log: 29 items<br>
+        Example &middot; Bacillus &middot; synthetic test run
       </div>
     </div>
   </div>
@@ -449,39 +462,46 @@
 <!-- APQ -->
 <section id="apq">
   <div class="section-label">Adaptive Process Qualification</div>
-  <h2 class="section-headline">The engine qualifies itself.<br><strong>The log is your campaign record.</strong></h2>
-  <p class="section-body">Kinetra generates contextually relevant qualification challenges throughout your production campaign based on real-time process state. Not a fixed test script &mdash; an adaptive qualification system that responds to where your process is right now.</p>
+  <h2 class="section-headline">The engine checks its own alarms.<br><strong>Every check is logged.</strong></h2>
+  <p class="section-body">At any point in a run, Kinetra picks the failure mode that matters most for your organism and run stage, pushes that one parameter past its threshold on the reference batch, and checks that the right alert fires. The verdict is earned: PASS, FAIL or NOT RUN, with the alert that fired.</p>
 
   <div class="apq-row">
     <div>
       <div style="font-size:15px;color:var(--label);line-height:1.8;margin-bottom:24px;font-weight:300;">
-        At hour 12 of a Bacillus run with glucose diverging, the APQ agent generates a sporulation-focused challenge &mdash; because that is the most relevant failure mode at that stage. At hour 28 with protease rising, it generates a different challenge. Every challenge is logged with timestamp, organism, run hour, failure mode, and pass/fail verdict.
+        At hour 30 of a Bacillus run, the challenge is sporulation: Kinetra raises sporulation to 16% on the reference batch and confirms the CRITICAL sporulation alert fires. At hour 36 it switches to protease-driven product degradation. Each result is logged with run hour, organism, failure mode, the change made, the alert that fired and the verdict &mdash; exportable as CSV or a campaign report.
       </div>
-      <div style="font-size:13px;color:var(--dim);font-style:italic;line-height:1.7;">
-        "The engine does not just qualify itself &mdash; it designs its own qualification tests based on what it has observed about your process."
+      <div style="font-size:13px;color:var(--dim);line-height:1.7;">
+        A rule check: it confirms the engine&rsquo;s alert rules fire as specified. It does not test trend or divergence detection, and a FAIL means a challenge and an alert rule disagree &mdash; shown, not hidden.
       </div>
     </div>
 
     <div class="apq-log">
-      <div class="apq-log-title">APQ CAMPAIGN LOG &mdash; SAMPLE</div>
+      <div class="apq-log-title">APQ LOG &mdash; BACILLUS &middot; EXAMPLE &middot; SYNTHETIC TEST RUN</div>
       <div class="apq-entry">
         <div>
-          <div class="apq-entry-name">Glucose Depletion Sporulation Trigger</div>
-          <div class="apq-entry-meta">Bacillus &middot; Hour 12 &middot; Mid stage &middot; HIGH confidence</div>
+          <div class="apq-entry-name">Early sporulation from nutrient stress</div>
+          <div class="apq-entry-meta">Hour 6 &middot; Sporulation &rarr; 6.2% &middot; WARN fired</div>
         </div>
         <div class="apq-pass">PASS</div>
       </div>
       <div class="apq-entry">
         <div>
-          <div class="apq-entry-name">Irreversible Sporulation Cascade</div>
-          <div class="apq-entry-meta">Bacillus &middot; Hour 24 &middot; Late stage &middot; HIGH confidence</div>
+          <div class="apq-entry-name">Glucose depletion sporulation trigger</div>
+          <div class="apq-entry-meta">Hour 18 &middot; Glucose &rarr; 0.8 mM &middot; No alert fired, CRITICAL expected</div>
+        </div>
+        <div class="apq-pass apq-fail">FAIL</div>
+      </div>
+      <div class="apq-entry">
+        <div>
+          <div class="apq-entry-name">Irreversible sporulation cascade</div>
+          <div class="apq-entry-meta">Hour 30 &middot; Sporulation &rarr; 16% &middot; CRITICAL fired</div>
         </div>
         <div class="apq-pass">PASS</div>
       </div>
       <div class="apq-entry">
         <div>
-          <div class="apq-entry-name">Protease-Driven Product Degradation</div>
-          <div class="apq-entry-meta">Bacillus &middot; Hour 28 &middot; Late stage &middot; HIGH confidence</div>
+          <div class="apq-entry-name">Protease-driven product degradation</div>
+          <div class="apq-entry-meta">Hour 36 &middot; Protease &rarr; 1.4 U/mL &middot; CRITICAL fired</div>
         </div>
         <div class="apq-pass">PASS</div>
       </div>
@@ -496,7 +516,7 @@
 <section id="security">
   <div class="section-label">Security and data handling</div>
   <h2 class="section-headline">Your data never<br><strong>leaves your environment.</strong></h2>
-  <p class="section-body">Kinetra Engine v5.9.8 runs on your hardware. No network connection. No cloud dependency. No data transmitted. The local deployment architecture makes this commitment technically enforceable &mdash; not just contractual.</p>
+  <p class="section-body">Kinetra Engine runs on your hardware. No network connection. No cloud dependency. No data transmitted. The local deployment architecture makes this commitment technically enforceable &mdash; not just contractual.</p>
 
   <div class="security-grid">
     <div class="security-item">
@@ -532,7 +552,7 @@
 <section id="engage">
   <div class="section-label">Deployment</div>
   <h2 class="section-headline">The engine is ready.<br><strong>The conversation starts here.</strong></h2>
-  <p class="section-body">Kinetra Engine v5.9.8 is available now for facilities running mammalian, microbial, or cell therapy processes. Deployment is a single HTML file. No installation, no IT project, no data transmitted.</p>
+  <p class="section-body">Kinetra Engine is available now for facilities running mammalian, microbial, or cell therapy processes. Deployment is a single HTML file. No installation, no IT project, no data transmitted.</p>
 
   <div class="engagement-box">
     <div>
@@ -551,7 +571,7 @@
 <!-- FOOTER -->
 <div class="divider"></div>
 <footer>
-  <div class="footer-brand">KINETRA BIO &middot; v5.9.8</div>
+  <div class="footer-brand">KINETRA BIO</div>
 </footer>
 
 </body>
