@@ -19,6 +19,11 @@
     --dim:     #8BAFC8;
     --warn:    #EAB308;
     --crit:    #E53E3E;
+    /* Cell-therapy modality marker. Used on the research module's code label
+       only -- NOT on its border: a brighter border made CAR-T the most
+       prominent tile in the grid, which overstates the least-supported
+       module. Modality, not ranking. */
+    --research: #A78BFA;
   }
 
   html { scroll-behavior: smooth; }
@@ -172,8 +177,7 @@
   }
   .module-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
   .module-cat { font-size: 11px; color: var(--dim); }
-  .module-chip.research { border-color: #4C1D95; }
-  .module-chip.research .module-short { color: #A78BFA; }
+  .module-chip.research .module-short { color: var(--research); }
 
   /* ── PDI CALLOUT ── */
   .pdi-callout {
@@ -346,7 +350,7 @@
 <!-- HERO -->
 <div class="hero">
   <div class="hero-eyebrow">Kinetra Bio &middot; Bioprocess Intelligence</div>
-  <h1 class="hero-headline">See the excursion <span style="white-space:nowrap;">before it becomes <span style="color:#E53E3E;font-weight:500;">the DEVIATION</span></span></h1>
+  <h1 class="hero-headline">See the excursion <span style="white-space:nowrap;">before it becomes <span style="color:var(--crit);font-weight:500;">the DEVIATION</span></span></h1>
   <p class="hero-sub">Real-time deviation detection, intervention intelligence, and self-checking alert rules &mdash; for mammalian, microbial, and cell therapy manufacturing.</p>
   <div class="hero-actions">
     <a href="#engage" class="btn-primary">Request Validation Engagement</a>
