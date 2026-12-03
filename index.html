@@ -300,7 +300,7 @@
     /* Four-state PDI panel -- D-06, 2026-12-02. The STATE leads; the index is a
        labelled reference figure beneath it, with the engine's own saturation notice. */
     .pdi-state{font-family:'DM Mono',monospace;font-size:40px;line-height:1;font-weight:500;
-      color:#ef4444;letter-spacing:2px;margin:6px 0 10px;}
+      color:var(--crit);letter-spacing:2px;margin:6px 0 10px;}
     .pdi-basis{font-size:12px;color:var(--label);line-height:1.6;margin-bottom:16px;}
     .pdi-cutoffs{font-family:'DM Mono',monospace;color:var(--dim);font-size:11px;}
     .pdi-ref{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
@@ -311,6 +311,21 @@
     .pdi-sat{margin-top:12px;font-size:11.5px;line-height:1.65;color:var(--dim);
       border-left:2px solid rgba(239,68,68,.45);padding-left:10px;}
     .pdi-prior{margin-top:12px;font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;line-height:1.6;}
+
+    /* ---- Value strip, 2026-12-02. Existing tokens only; no new colours. ---- */
+    .value-strip{
+      max-width:1100px;margin:0 auto;padding:36px 40px 8px;
+      display:grid;grid-template-columns:repeat(4,1fr);gap:28px;
+      border-top:1px solid var(--border);
+    }
+    .vs-title{
+      font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.5px;
+      text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+    }
+    .vs-body{font-size:13px;line-height:1.6;color:var(--dim);}
+    @media(max-width:760px){
+      .value-strip{grid-template-columns:repeat(2,1fr);gap:22px;padding:28px 20px 4px;}
+    }
 </style>
 </head>
 <body>
@@ -570,6 +585,12 @@
 
 <!-- FOOTER -->
 <div class="divider"></div>
+<div class="value-strip">
+  <div class="vs-item"><div class="vs-title">Runs on your hardware</div><div class="vs-body">No network connection. No data transmitted.</div></div>
+  <div class="vs-item"><div class="vs-title">Seven organism modules</div><div class="vs-body">One engine, mammalian through cell therapy.</div></div>
+  <div class="vs-item"><div class="vs-title">Every number sourced</div><div class="vs-body">Evidence list visible and auditable.</div></div>
+  <div class="vs-item"><div class="vs-title">No installation</div><div class="vs-body">A single HTML file. No IT project.</div></div>
+</div>
 <footer>
   <div class="footer-brand">KINETRA BIO</div>
 </footer>
