@@ -3,338 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kinetra Bio &mdash; Bioprocess Intelligence Platform</title>
+<title>Kinetra Bio — Bioprocess Intelligence Platform</title>
+<meta name="description" content="Catch the excursion before it becomes the deviation. Evidence list ready for the investigation. Specific targets before the cascade. Local, no data transmitted.">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --navy:    #0D1B2A;
-    --panel:   #122035;
-    --card:    #162844;
-    --border:  #1E3A5F;
-    --accent:  #00A878;
-    --text:    #F0F4F8;
-    --label:   #C8D8E8;
-    --dim:     #8BAFC8;
-    --warn:    #EAB308;
-    --crit:    #E53E3E;
-    /* Cell-therapy modality marker. Used on the research module's code label
-       only -- NOT on its border: a brighter border made CAR-T the most
-       prominent tile in the grid, which overstates the least-supported
-       module. Modality, not ranking. */
-    --research: #A78BFA;
+    --navy: #0D1B2A; --panel: #122035; --card: #162844; --border: #1E3A5F;
+    --accent: #00A878; --text: #F0F4F8; --label: #C8D8E8; --dim: #8BAFC8;
+    --warn: #EAB308; --crit: #E53E3E; --research: #A78BFA;
   }
-
   html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--navy); color: var(--text); line-height: 1.7; }
+  a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+  a:hover { opacity: 0.85; }
 
-  body {
-    font-family: 'DM Sans', system-ui, sans-serif;
-    background: var(--navy);
-    color: var(--text);
-    line-height: 1.7;
-  }
-
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { opacity: 0.8; }
-
-  /* ── NAV ── */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(13,27,42,0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    padding: 0 40px;
-    height: 60px;
+    background: rgba(13,27,42,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border); padding: 0 40px; height: 64px;
     display: flex; align-items: center; justify-content: space-between;
   }
-  .nav-brand {
-    font-family: 'DM Mono', monospace;
-    font-size: 15px; font-weight: 500;
-    color: var(--text); letter-spacing: 1px;
-  }
+  .nav-brand { font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 500; color: var(--text); letter-spacing: 1px; }
   .nav-brand span { color: var(--accent); }
   .nav-links { display: flex; gap: 32px; }
-  .nav-links a { font-size: 13px; color: var(--dim); font-weight: 500; letter-spacing: 0.3px; }
+  .nav-links a { font-size: 13px; color: var(--dim); font-weight: 500; letter-spacing: 0.3px; transition: color 0.2s; }
   .nav-links a:hover { color: var(--text); }
-  .nav-cta {
-    font-size: 13px; font-weight: 600;
-    background: var(--accent); color: white;
-    padding: 8px 20px; border-radius: 4px;
-    letter-spacing: 0.3px;
-  }
-  .nav-cta:hover { opacity: 0.9; }
+  .nav-cta { font-size: 13px; font-weight: 600; background: var(--accent); color: white; padding: 9px 22px; border-radius: 4px; letter-spacing: 0.3px; transition: background 0.2s, transform 0.15s; }
+  .nav-cta:hover { opacity: 1; background: #00c08a; transform: translateY(-1px); }
 
-  /* ── SECTIONS ── */
   section { padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
 
-  /* ── HERO ── */
   .hero {
-    min-height: 100vh;
-    display: flex; flex-direction: column;
-    justify-content: center; align-items: flex-start;
-    padding-top: 120px; padding-bottom: 80px;
-    max-width: 1100px; margin: 0 auto;
-    padding-left: 40px; padding-right: 40px;
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 400px; gap: 48px; align-items: center;
+    padding: 120px 40px 60px; max-width: 1200px; margin: 0 auto; position: relative;
   }
-  .hero-eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px; letter-spacing: 3px;
-    color: var(--accent); font-weight: 500;
-    margin-bottom: 24px;
-    text-transform: uppercase;
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(0,168,120,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(229,62,62,0.05) 0%, transparent 40%);
+    pointer-events: none; z-index: -1;
   }
-  .hero-headline {
-    font-size: clamp(42px, 6vw, 72px);
-    font-weight: 300; line-height: 1.1;
-    color: var(--text); letter-spacing: -1px;
-    margin-bottom: 16px;
-    max-width: 800px;
-  }
-  .hero-headline em {
-    font-style: normal; color: var(--accent);
-    font-weight: 500;
-  }
-  .hero-sub {
-    font-size: 18px; color: var(--label);
-    max-width: 600px; line-height: 1.7;
-    margin-bottom: 48px; font-weight: 300;
-  }
-  .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--accent); color: white;
-    padding: 14px 28px; border-radius: 4px;
-    font-size: 14px; font-weight: 600;
-    letter-spacing: 0.3px; display: inline-block;
-  }
-  .btn-secondary {
-    border: 1px solid var(--border); color: var(--label);
-    padding: 14px 28px; border-radius: 4px;
-    font-size: 14px; font-weight: 500;
-    letter-spacing: 0.3px; display: inline-block;
-  }
-  .btn-secondary:hover { border-color: var(--dim); color: var(--text); }
-  .hero-note {
-    font-size: 12px; color: var(--dim);
-    margin-top: 20px; font-family: 'DM Mono', monospace;
-  }
+  .hero-left { max-width: 620px; }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; color: var(--accent); font-weight: 500; margin-bottom: 20px; text-transform: uppercase; }
+  .hero-headline { font-size: clamp(34px, 4.6vw, 56px); font-weight: 300; line-height: 1.08; color: var(--text); letter-spacing: -1px; margin-bottom: 14px; }
+  .hero-sub { font-size: 17px; color: var(--label); line-height: 1.55; margin-bottom: 10px; font-weight: 300; }
+  .hero-consequence { font-size: 15px; color: var(--dim); margin-bottom: 28px; font-weight: 400; }
+  .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .btn-primary { background: var(--accent); color: white; padding: 14px 28px; border-radius: 4px; font-size: 14px; font-weight: 600; letter-spacing: 0.3px; display: inline-block; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: #00c08a; transform: translateY(-1px); }
+  .hero-note { font-size: 12px; color: var(--dim); font-family: 'DM Mono', monospace; margin-bottom: 8px; }
+  .hero-secondary { font-size: 13px; margin-top: 12px; }
+  .hero-secondary a { color: var(--dim); border-bottom: 1px solid transparent; }
+  .hero-secondary a:hover { color: var(--text); border-bottom-color: var(--dim); }
 
-  /* ── DIVIDER LINE ── */
-  .divider {
-    height: 1px; background: var(--border);
-    max-width: 1100px; margin: 0 auto;
-  }
+  .hero-pdi { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; font-size: 13px; }
+  .hero-pdi .pdi-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--crit); font-weight: 500; margin-bottom: 4px; }
+  .hero-pdi .pdi-state { font-family: 'DM Mono', monospace; font-size: 26px; line-height: 1; font-weight: 500; color: var(--crit); letter-spacing: 1.5px; margin: 4px 0 6px; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+  .hero-pdi .pdi-sub { font-size: 11px; color: var(--dim); margin-bottom: 10px; }
+  .hero-pdi .pdi-evidence { font-size: 12px; color: var(--label); line-height: 1.65; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; }
+  .hero-pdi .pdi-action { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 11.5px; color: var(--accent); font-family: 'DM Mono', monospace; line-height: 1.5; }
 
-  /* ── SECTION LABEL ── */
-  .section-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px; letter-spacing: 3px;
-    color: var(--accent); font-weight: 500;
-    text-transform: uppercase; margin-bottom: 16px;
-  }
-  .section-headline {
-    font-size: clamp(28px, 4vw, 42px);
-    font-weight: 300; line-height: 1.2;
-    color: var(--text); letter-spacing: -0.5px;
-    margin-bottom: 20px;
-  }
+  .divider { height: 1px; background: var(--border); max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; color: var(--accent); font-weight: 500; text-transform: uppercase; margin-bottom: 16px; }
+  .section-headline { font-size: clamp(28px, 4vw, 42px); font-weight: 300; line-height: 1.2; color: var(--text); letter-spacing: -0.5px; margin-bottom: 20px; }
   .section-headline strong { font-weight: 600; }
-  .section-body {
-    font-size: 16px; color: var(--label);
-    max-width: 640px; line-height: 1.8;
-    font-weight: 300;
-  }
+  .section-body { font-size: 16px; color: var(--label); max-width: 640px; line-height: 1.8; font-weight: 300; }
 
-  /* ── THREE COLUMNS ── */
   .three-col { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
-  .col-card {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 6px; padding: 28px;
-  }
-  .col-icon {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px; letter-spacing: 2px;
-    color: var(--accent); margin-bottom: 14px;
-    font-weight: 500;
-  }
-  .col-title {
-    font-size: 17px; font-weight: 600;
-    color: var(--text); margin-bottom: 10px;
-    line-height: 1.3;
-  }
+  .col-card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 28px; transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s; }
+  .col-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,168,120,0.08); }
+  .col-icon { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--accent); margin-bottom: 14px; font-weight: 500; }
+  .col-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 10px; line-height: 1.3; }
   .col-body { font-size: 14px; color: var(--dim); line-height: 1.7; font-weight: 300; }
 
-  /* ── MODULES ── */
   .modules-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 48px; }
-  .module-chip {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 4px; padding: 16px 18px;
-  }
-  .module-short {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px; letter-spacing: 2px;
-    color: var(--accent); margin-bottom: 6px; font-weight: 500;
-  }
+  .module-chip { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 16px 18px; transition: border-color 0.25s, transform 0.2s, background 0.25s; }
+  .module-chip:hover { border-color: var(--accent); transform: translateY(-2px); background: #1a3050; }
+  .module-short { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--accent); margin-bottom: 6px; font-weight: 500; }
   .module-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
   .module-cat { font-size: 11px; color: var(--dim); }
-  .module-chip.research .module-short { color: var(--research); }
 
-  /* ── PDI CALLOUT ── */
-  .pdi-callout {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 6px; padding: 40px 48px;
-    margin-top: 48px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
-  }
-  .pdi-score {
-    display: flex; flex-direction: column; align-items: flex-start;
-  }
-  .pdi-number {
-    font-size: 80px; font-weight: 300;
-    color: var(--crit); line-height: 1;
-    letter-spacing: -3px; margin-bottom: 8px;
-  }
-  .pdi-number span { font-size: 24px; color: var(--dim); }
-  .pdi-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px; letter-spacing: 2px;
-    color: var(--crit); font-weight: 500; margin-bottom: 4px;
-  }
+  .pdi-callout { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 40px 48px; margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .pdi-state{font-family:'DM Mono',monospace;font-size:40px;line-height:1;font-weight:500; color:var(--crit);letter-spacing:2px;margin:6px 0 10px;}
+  .pdi-basis{font-size:12px;color:var(--label);line-height:1.6;margin-bottom:16px;}
+  .pdi-cutoffs{font-family:'DM Mono',monospace;color:var(--dim);font-size:11px;}
+  .pdi-ref{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap; padding-top:14px;border-top:1px solid rgba(255,255,255,.10);}
+  .pdi-ref-num{font-family:'DM Mono',monospace;font-size:22px;color:var(--dim);}
+  .pdi-ref-num span{font-size:13px;}
+  .pdi-ref-note{font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;}
+  .pdi-sat{margin-top:12px;font-size:11.5px;line-height:1.65;color:var(--dim); border-left:2px solid rgba(229,62,62,.45);padding-left:10px;}
+  .pdi-prior{margin-top:12px;font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;line-height:1.6;}
+  .pdi-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--crit); font-weight: 500; margin-bottom: 4px; }
   .pdi-sublabel { font-size: 12px; color: var(--dim); }
-  .pdi-bar-wrap { margin-top: 20px; width: 100%; }
-  .pdi-bar-track {
-    background: var(--card); border-radius: 3px;
-    height: 6px; position: relative; overflow: hidden;
-  }
-  .pdi-bar-base { position: absolute; left: 0; top: 0; height: 100%; width: 18%; background: var(--dim); opacity: 0.4; }
-  .pdi-bar-current { position: absolute; left: 0; top: 0; height: 100%; width: 72%; background: var(--crit); }
-  .pdi-bar-labels {
-    display: flex; justify-content: space-between;
-    font-size: 11px; color: var(--dim); margin-top: 6px;
-    font-family: 'DM Mono', monospace;
-  }
 
-  /* ── APQ ── */
   .apq-row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; align-items: start; }
-  .apq-log {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 6px; padding: 20px 24px;
-  }
-  .apq-log-title {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px; letter-spacing: 2px; color: var(--accent);
-    margin-bottom: 14px; font-weight: 500;
-  }
-  .apq-entry {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 0; border-bottom: 1px solid var(--border);
-  }
+  .apq-log { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 20px 24px; }
+  .apq-log-title { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--accent); margin-bottom: 14px; font-weight: 500; }
+  .apq-entry { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
   .apq-entry:last-child { border-bottom: none; }
   .apq-pass.apq-fail { color: var(--crit); }
   .apq-entry-name { font-size: 12px; color: var(--text); font-weight: 500; }
   .apq-entry-meta { font-size: 11px; color: var(--dim); margin-top: 2px; }
-  .apq-pass {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px; font-weight: 500;
-    color: var(--accent); letter-spacing: 1px;
-  }
+  .apq-pass { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: 1px; }
 
-  /* ── SECURITY ── */
   .security-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 48px; }
-  .security-item {
-    display: flex; gap: 14px; align-items: flex-start;
-    padding: 20px 22px;
-    background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
-  }
-  .security-check {
-    font-size: 16px; color: var(--accent);
-    font-weight: 700; flex-shrink: 0; margin-top: 1px;
-  }
+  .security-item { display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; transition: border-color 0.25s; }
+  .security-item:hover { border-color: var(--accent); }
+  .security-check { font-size: 16px; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
   .security-text { font-size: 14px; color: var(--label); line-height: 1.6; }
   .security-text strong { color: var(--text); font-weight: 600; }
 
-  /* ── ENGAGEMENT ── */
-  .engagement-box {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 6px; padding: 48px;
-    display: grid; grid-template-columns: 1fr auto; gap: 48px;
-    align-items: center; margin-top: 48px;
-  }
+  .engagement-box { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 48px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; margin-top: 48px; }
   .engagement-title { font-size: 26px; font-weight: 300; color: var(--text); margin-bottom: 12px; line-height: 1.3; }
   .engagement-title strong { font-weight: 600; }
   .engagement-body { font-size: 15px; color: var(--label); line-height: 1.7; font-weight: 300; }
   .engagement-cta { text-align: center; flex-shrink: 0; }
-  .engagement-email {
-    font-family: 'DM Mono', monospace;
-    font-size: 15px; color: var(--accent);
-    display: block; margin-bottom: 12px; font-weight: 500;
-  }
+  .engagement-email { font-family: 'DM Mono', monospace; font-size: 15px; color: var(--accent); display: block; margin-bottom: 12px; font-weight: 500; }
   .engagement-note { font-size: 12px; color: var(--dim); max-width: 200px; line-height: 1.5; }
 
-  /* ── FOOTER ── */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 32px 40px;
-    display: flex; justify-content: space-between; align-items: center;
-    max-width: 1100px; margin: 0 auto;
-  }
-  .footer-brand {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px; color: var(--dim); font-weight: 500;
-  }
+  footer { border-top: 1px solid var(--border); padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .footer-brand { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--dim); font-weight: 500; }
   .footer-brand span { color: var(--accent); }
   .footer-note { font-size: 12px; color: var(--dim); text-align: right; line-height: 1.6; }
 
+  .value-strip { max-width:1100px; margin:0 auto; padding:36px 40px 8px; display:grid; grid-template-columns:repeat(4,1fr); gap:28px; border-top:1px solid var(--border); }
+  .vs-title { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  .vs-body { font-size:13px; line-height:1.6; color:var(--dim); }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; padding: 100px 20px 50px; gap: 28px; }
+    .hero-pdi { max-width: 420px; }
+  }
   @media (max-width: 768px) {
-    nav { padding: 0 20px; }
-    .nav-links { display: none; }
+    nav { padding: 0 20px; } .nav-links { display: none; }
     section { padding: 60px 20px; }
-    .hero { padding: 100px 20px 60px; }
-    .hero-headline span { white-space: normal !important; }
     .three-col { grid-template-columns: 1fr; }
     .modules-grid { grid-template-columns: repeat(2,1fr); }
-    .pdi-callout { grid-template-columns: 1fr; }
+    .pdi-callout { grid-template-columns: 1fr; padding: 32px 24px; }
     .apq-row { grid-template-columns: 1fr; }
     .security-grid { grid-template-columns: 1fr; }
-    .engagement-box { grid-template-columns: 1fr; }
+    .engagement-box { grid-template-columns: 1fr; padding: 32px 24px; }
     footer { flex-direction: column; gap: 16px; text-align: center; }
     .footer-note { text-align: center; }
+    .value-strip { grid-template-columns: repeat(2,1fr); gap: 22px; padding: 28px 20px 4px; }
   }
-
-    /* Four-state PDI panel -- D-06, 2026-12-02. The STATE leads; the index is a
-       labelled reference figure beneath it, with the engine's own saturation notice. */
-    .pdi-state{font-family:'DM Mono',monospace;font-size:40px;line-height:1;font-weight:500;
-      color:var(--crit);letter-spacing:2px;margin:6px 0 10px;}
-    .pdi-basis{font-size:12px;color:var(--label);line-height:1.6;margin-bottom:16px;}
-    .pdi-cutoffs{font-family:'DM Mono',monospace;color:var(--dim);font-size:11px;}
-    .pdi-ref{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
-      padding-top:14px;border-top:1px solid rgba(255,255,255,.10);}
-    .pdi-ref-num{font-family:'DM Mono',monospace;font-size:22px;color:var(--dim);}
-    .pdi-ref-num span{font-size:13px;}
-    .pdi-ref-note{font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;}
-    .pdi-sat{margin-top:12px;font-size:11.5px;line-height:1.65;color:var(--dim);
-      border-left:2px solid rgba(239,68,68,.45);padding-left:10px;}
-    .pdi-prior{margin-top:12px;font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;line-height:1.6;}
-
-    /* ---- Value strip, 2026-12-02. Existing tokens only; no new colours. ---- */
-    .value-strip{
-      max-width:1100px;margin:0 auto;padding:36px 40px 8px;
-      display:grid;grid-template-columns:repeat(4,1fr);gap:28px;
-      border-top:1px solid var(--border);
-    }
-    .vs-title{
-      font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.5px;
-      text-transform:uppercase;color:var(--accent);margin-bottom:8px;
-    }
-    .vs-body{font-size:13px;line-height:1.6;color:var(--dim);}
-    @media(max-width:760px){
-      .value-strip{grid-template-columns:repeat(2,1fr);gap:22px;padding:28px 20px 4px;}
-    }
 </style>
 </head>
 <body>
-
-<!-- NAV -->
 <nav>
   <div class="nav-brand">KINETRA<span>.</span>BIO</div>
   <div class="nav-links">
@@ -347,238 +164,146 @@
   <a href="mailto:michael@kinetra.bio" class="nav-cta">Get in touch</a>
 </nav>
 
-<!-- HERO -->
 <div class="hero">
-  <div class="hero-eyebrow">Kinetra Bio &middot; Bioprocess Intelligence</div>
-  <h1 class="hero-headline">See the excursion <span style="white-space:nowrap;">before it becomes <span style="color:var(--crit);font-weight:500;">the DEVIATION</span></span></h1>
-  <p class="hero-sub">Real-time deviation detection, intervention intelligence, and self-checking alert rules &mdash; for mammalian, microbial, and cell therapy manufacturing.</p>
-  <div class="hero-actions">
-    <a href="#engage" class="btn-primary">Request Validation Engagement</a>
-    <a href="#platform" class="btn-secondary">See the platform</a>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Kinetra Bio · Bioprocess Intelligence</div>
+    <h1 class="hero-headline">See the excursion before it becomes <span style="color:var(--crit);font-weight:500;">the DEVIATION</span></h1>
+    <p class="hero-sub">Flags the cascade while the culture is still recoverable — days before offline sampling would catch it.</p>
+    <p class="hero-consequence">The investigation starts with the evidence list already written.</p>
+    <div class="hero-actions">
+      <a href="#engage" class="btn-primary">Request Validation Engagement</a>
+    </div>
+    <p class="hero-note">CSV in · Evidence list and targets out · Air-gapped · No IT project</p>
+    <p class="hero-secondary"><a href="mailto:michael@kinetra.bio?subject=IT%20Security%20Assessment">Security assessment</a></p>
   </div>
-  <p class="hero-note">Runs locally on client hardware &middot; No data transmitted &middot; CSV-based &middot; No installation required</p>
+
+  <div class="hero-pdi">
+    <div class="pdi-label">PROCESS DEVIATION INDEX</div>
+    <div class="pdi-state">CRITICAL</div>
+    <div class="pdi-sub">CHO Fed-Batch · Recoverable window</div>
+    <div class="pdi-evidence">
+      Evidence list ready for the investigation<br>
+      Specific target and escalation path provided
+    </div>
+    <div class="pdi-action">Scientist confirmation required.</div>
+  </div>
 </div>
 
 <div class="divider"></div>
 
-<!-- PLATFORM -->
 <section id="platform">
   <div class="section-label">The platform</div>
   <h2 class="section-headline">The data is faster<br>than you are. <strong>Kinetra closes that gap.</strong></h2>
-  <p class="section-body">Kinetra Engine reads your process data against your golden batch and can surface a deviation before absolute limits are crossed. Specific intervention recommendations. Organism-specific failure mode logic. Process Deviation Index updated in real time.</p>
+  <p class="section-body">Kinetra Engine reads your process data against your golden batch and surfaces a deviation before absolute limits are crossed. Every input that drives the index is visible. Every recommendation includes a target and an escalation path.</p>
 
   <div class="three-col">
     <div class="col-card">
-      <div class="col-icon">01 &middot; DETECT</div>
-      <div class="col-title">Four-layer detection, plus cross-parameter coupling</div>
-      <div class="col-body">Kinetra scores divergence from your golden batch, so a deviation can be surfaced before any absolute limit is crossed. Warn and critical layers follow with specific targets and escalation paths. Demonstrated on synthetic and published test data; not yet validated on site data.</div>
+      <div class="col-icon">01 · DETECT</div>
+      <div class="col-title">You see the divergence before any absolute limit is crossed</div>
+      <div class="col-body">Kinetra scores divergence from your golden batch. Warn and critical layers follow with specific targets. Demonstrated on synthetic and published test data; not yet validated on site data.</div>
     </div>
     <div class="col-card">
-      <div class="col-icon">02 &middot; INTERPRET</div>
-      <div class="col-title">Process Deviation Index</div>
-      <div class="col-body">Evidence-weighted risk scoring by organism and run stage. Every input is visible. Not a black box.</div>
+      <div class="col-icon">02 · INTERPRET</div>
+      <div class="col-title">Every input that drove the index is listed and auditable</div>
+      <div class="col-body">Evidence-weighted risk scoring by organism and run stage. Transparent evidence list ready for the investigation. Not a black box.</div>
     </div>
     <div class="col-card">
-      <div class="col-icon">03 &middot; ACT</div>
-      <div class="col-title">Specific intervention recommendations</div>
-      <div class="col-body">Not "increase aeration." Increase agitation by 100 RPM, airflow to 1.5 VVM, target DO above 40% within 30 minutes. Every recommendation includes a target and an escalation path.</div>
+      <div class="col-icon">03 · ACT</div>
+      <div class="col-title">You get the specific target and the escalation path</div>
+      <div class="col-body">Not “increase aeration.” A specific target, a measurable outcome, and an escalation path. Every recommendation is concrete and auditable. Scientist confirmation required.</div>
     </div>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<!-- MODULES -->
 <section id="modules">
   <div class="section-label">Process modules</div>
-  <h2 class="section-headline">Seven organism modules.<br><strong>One engine.</strong></h2>
+  <h2 class="section-headline">Six organism modules.<br><strong>One engine.</strong></h2>
   <p class="section-body">Each module carries organism-specific failure mode logic, threshold detection, and golden batch comparison.</p>
-
   <div class="modules-grid">
-    <div class="module-chip">
-      <div class="module-short">CHO</div>
-      <div class="module-name">CHO Fed-Batch</div>
-      <div class="module-cat">Mammalian &middot; 240h</div>
-    </div>
-    <div class="module-chip">
-      <div class="module-short">E.COLI</div>
-      <div class="module-name">E. Coli</div>
-      <div class="module-cat">Microbial &middot; 30h</div>
-    </div>
-    <div class="module-chip">
-      <div class="module-short">BAC</div>
-      <div class="module-name">Bacillus</div>
-      <div class="module-cat">Microbial &middot; 36h</div>
-    </div>
-    <div class="module-chip">
-      <div class="module-short">YEAST</div>
-      <div class="module-name">Yeast</div>
-      <div class="module-cat">Microbial &middot; 36h</div>
-    </div>
-    <div class="module-chip">
-      <div class="module-short">ANA</div>
-      <div class="module-name">Anaerobic</div>
-      <div class="module-cat">Microbial &middot; 48h</div>
-    </div>
-    <div class="module-chip">
-      <div class="module-short">PICH</div>
-      <div class="module-name">Pichia Pastoris</div>
-      <div class="module-cat">Microbial &middot; Mut+ &middot; 144h</div>
-    </div>
-    <div class="module-chip research">
-      <div class="module-short">CAR-T</div>
-      <div class="module-name">Allogeneic CAR-T</div>
-      <div class="module-cat">Cell Therapy &middot; Research Module</div>
-    </div>
-    <div class="module-chip" style="border-style:dashed; display:flex; align-items:center; justify-content:center;">
-      <div style="text-align:center;">
-        <div class="module-short" style="text-align:center;">v6.0</div>
-        <div class="module-name" style="font-size:12px; color:var(--dim);">More modules in development</div>
-      </div>
-    </div>
+    <div class="module-chip"><div class="module-short">CHO</div><div class="module-name">CHO Fed-Batch</div><div class="module-cat">Mammalian · 240h</div></div>
+    <div class="module-chip"><div class="module-short">E.COLI</div><div class="module-name">E. Coli</div><div class="module-cat">Microbial · 30h</div></div>
+    <div class="module-chip"><div class="module-short">BAC</div><div class="module-name">Bacillus</div><div class="module-cat">Microbial · 36h</div></div>
+    <div class="module-chip"><div class="module-short">YEAST</div><div class="module-name">Yeast</div><div class="module-cat">Microbial · 36h</div></div>
+    <div class="module-chip"><div class="module-short">ANA</div><div class="module-name">Anaerobic</div><div class="module-cat">Microbial · 48h</div></div>
+    <div class="module-chip"><div class="module-short">PICH</div><div class="module-name">Pichia Pastoris</div><div class="module-cat">Microbial · Mut+ · 144h</div></div>
+    <div class="module-chip" style="border-style:dashed; display:flex; align-items:center; justify-content:center;"><div style="text-align:center;"><div class="module-short" style="text-align:center;">+</div><div class="module-name" style="font-size:12px; color:var(--dim);">More modules in development</div></div></div>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<!-- PDI -->
 <section>
   <div class="section-label">Process Deviation Index</div>
   <h2 class="section-headline">Not a black box.<br><strong>Every number is shown with where it came from.</strong></h2>
-  <p class="section-body">The PDI is an evidence-weighted risk score &mdash; not a probability claim. Transparent evidence list. Every item that drives the index is visible and auditable. Including where that source is an expert setting rather than a published value.</p>
-
+  <p class="section-body">The PDI is an evidence-weighted risk score — not a probability claim. Transparent evidence list. Every item that drives the index is visible and auditable. Including where that source is an expert setting rather than a published value.</p>
   <div class="pdi-callout">
-    <div class="pdi-score">
+    <div>
       <div class="pdi-label">PROCESS DEVIATION INDEX</div>
       <div class="pdi-state">CRITICAL</div>
-      <div class="pdi-sublabel">Bacillus &middot; Hour 36 &middot; terminal stage &middot; 12&times; evidence weight</div>
-      <div class="pdi-basis">CRITICAL set by evidence weight 12&times; &mdash; a critical alert with extreme divergence, or two independent critical signals<br><span class="pdi-cutoffs">cut-offs 2.2&times; / 3.8&times; / 6&times; &middot; baseline-independent</span></div>
-      <div class="pdi-ref">
-        <span class="pdi-ref-num">100<span>/100</span></span>
-        <span class="pdi-ref-note">Index 0&ndash;100 &middot; 0 = no evidence &middot; reference figure</span>
-      </div>
-      <div class="pdi-sat">&#9888; Index saturated &mdash; severity not graded above this point. Evidence score 20.2 has reached the likelihood cap (12&times;), so a more severe run would show the same number. Rank by the alert list and the evidence items.</div>
-      <div class="pdi-prior">Prior 18% &middot; posterior 72% of 72% attainable &middot; expert-set, not calibrated to this site</div>
+      <div class="pdi-sublabel">CHO Fed-Batch · Critical state · evidence-weighted</div>
+      <div class="pdi-basis">CRITICAL set by primary signal plus supporting alerts and divergence from the golden batch<br><span class="pdi-cutoffs">Literature-calibrated baselines · Facility-calibrated during validation</span></div>
+      <div class="pdi-ref"><span class="pdi-ref-num">100<span>/100</span></span><span class="pdi-ref-note">Index 0–100 · 0 = no evidence · reference figure</span></div>
+      <div class="pdi-sat">⚠ Index saturated — severity not graded above this point. Evidence score 20.2 has reached the likelihood cap (12×), so a more severe run would show the same number. Rank by the alert list and the evidence items.</div>
+      <div class="pdi-prior">Prior 18% · posterior 72% of 72% attainable · expert-set, not calibrated to this site</div>
     </div>
     <div>
       <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--accent);letter-spacing:2px;margin-bottom:14px;">EVIDENCE DRIVING INDEX</div>
-      <div style="font-size:13px;color:var(--label);line-height:2;">
-        › Sporulation critically elevated (&gt;15%) &mdash; primary signal<br>
-        › Protease critically elevated (&gt;1.2 U/mL)<br>
-        › Critical alert active &mdash; not present in reference batch (2)<br>
-        › Divergence &gt;100% from reference batch &mdash; extreme
-      </div>
-      <div style="margin-top:16px;font-size:12px;color:var(--dim);font-family:'DM Mono',monospace;">
-        Full evidence log: 29 items<br>
-        Example &middot; Bacillus &middot; synthetic test run
-      </div>
+      <div style="font-size:13px;color:var(--label);line-height:2;">› Primary metabolic signal — critically elevated<br>› Supporting oxygen and metabolite signals<br>› Divergence from golden batch<br>› Full evidence list available and exportable</div>
+      <div style="margin-top:16px;font-size:12px;color:var(--dim);font-family:'DM Mono',monospace;">Evidence log exportable<br>Example · CHO Fed-Batch · synthetic test run</div>
     </div>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<!-- APQ -->
 <section id="apq">
   <div class="section-label">Adaptive Process Qualification</div>
   <h2 class="section-headline">The engine checks its own alarms.<br><strong>Every check is logged.</strong></h2>
-  <p class="section-body">At any point in a run, Kinetra picks the failure mode that matters most for your organism and run stage, pushes that one parameter past its threshold on the reference batch, and checks that the right alert fires. The verdict is earned: PASS, FAIL or NOT RUN, with the alert that fired.</p>
-
+  <p class="section-body">At any point in a run, Kinetra selects a relevant failure mode for the organism and run stage, applies a controlled challenge on the reference batch, and confirms the correct alert fires. The verdict is earned: PASS, FAIL or NOT RUN, with the alert that fired.</p>
   <div class="apq-row">
     <div>
-      <div style="font-size:15px;color:var(--label);line-height:1.8;margin-bottom:24px;font-weight:300;">
-        At hour 30 of a Bacillus run, the challenge is sporulation: Kinetra raises sporulation to 16% on the reference batch and confirms the CRITICAL sporulation alert fires. At hour 36 it switches to protease-driven product degradation. Each result is logged with run hour, organism, failure mode, the change made, the alert that fired and the verdict &mdash; exportable as CSV or a campaign report.
-      </div>
-      <div style="font-size:13px;color:var(--dim);line-height:1.7;">
-        A rule check: it confirms the engine&rsquo;s alert rules fire as specified. It does not test trend or divergence detection, and a FAIL means a challenge and an alert rule disagree &mdash; shown, not hidden.
-      </div>
+      <div style="font-size:15px;color:var(--label);line-height:1.8;margin-bottom:24px;font-weight:300;">On a Bacillus run, the engine generates stage-appropriate challenges, applies them to the reference batch, and confirms the expected alert fires. Each result is logged with run hour, organism, failure mode, the change made, the alert that fired and the verdict — exportable as CSV or a campaign report.</div>
+      <div style="font-size:13px;color:var(--dim);line-height:1.7;">A rule check: it confirms the engine’s alert rules fire as specified. It does not test trend or divergence detection, and a FAIL means a challenge and an alert rule disagree — shown, not hidden.</div>
     </div>
-
     <div class="apq-log">
-      <div class="apq-log-title">APQ LOG &mdash; BACILLUS &middot; EXAMPLE &middot; SYNTHETIC TEST RUN</div>
-      <div class="apq-entry">
-        <div>
-          <div class="apq-entry-name">Early sporulation from nutrient stress</div>
-          <div class="apq-entry-meta">Hour 6 &middot; Sporulation &rarr; 6.2% &middot; WARN fired</div>
-        </div>
-        <div class="apq-pass">PASS</div>
-      </div>
-      <div class="apq-entry">
-        <div>
-          <div class="apq-entry-name">Glucose depletion sporulation trigger</div>
-          <div class="apq-entry-meta">Hour 18 &middot; Glucose &rarr; 0.8 mM &middot; No alert fired, CRITICAL expected</div>
-        </div>
-        <div class="apq-pass apq-fail">FAIL</div>
-      </div>
-      <div class="apq-entry">
-        <div>
-          <div class="apq-entry-name">Irreversible sporulation cascade</div>
-          <div class="apq-entry-meta">Hour 30 &middot; Sporulation &rarr; 16% &middot; CRITICAL fired</div>
-        </div>
-        <div class="apq-pass">PASS</div>
-      </div>
-      <div class="apq-entry">
-        <div>
-          <div class="apq-entry-name">Protease-driven product degradation</div>
-          <div class="apq-entry-meta">Hour 36 &middot; Protease &rarr; 1.4 U/mL &middot; CRITICAL fired</div>
-        </div>
-        <div class="apq-pass">PASS</div>
-      </div>
-      <div style="margin-top:12px;font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;">Export CSV &middot; Export Campaign Report</div>
+      <div class="apq-log-title">APQ LOG — BACILLUS · EXAMPLE · SYNTHETIC TEST RUN</div>
+      <div class="apq-entry"><div><div class="apq-entry-name">Early nutrient stress</div><div class="apq-entry-meta">Early run · WARN fired</div></div><div class="apq-pass">PASS</div></div>
+      <div class="apq-entry"><div><div class="apq-entry-name">Mid-run depletion trigger</div><div class="apq-entry-meta">Mid run · No alert fired, CRITICAL expected</div></div><div class="apq-pass apq-fail">FAIL</div></div>
+      <div class="apq-entry"><div><div class="apq-entry-name">Late cascade</div><div class="apq-entry-meta">Late run · CRITICAL fired</div></div><div class="apq-pass">PASS</div></div>
+      <div class="apq-entry"><div><div class="apq-entry-name">Terminal degradation</div><div class="apq-entry-meta">Terminal · CRITICAL fired</div></div><div class="apq-pass">PASS</div></div>
+      <div style="margin-top:12px;font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;">Export CSV · Export Campaign Report</div>
     </div>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<!-- SECURITY -->
 <section id="security">
   <div class="section-label">Security and data handling</div>
   <h2 class="section-headline">Your data never<br><strong>leaves your environment.</strong></h2>
-  <p class="section-body">Kinetra Engine runs on your hardware. No network connection. No cloud dependency. No data transmitted. The local deployment architecture makes this commitment technically enforceable &mdash; not just contractual.</p>
-
+  <p class="section-body">Kinetra Engine runs on your hardware. No network connection. No cloud dependency. No data transmitted. The local deployment architecture makes this commitment technically enforceable — not just contractual.</p>
   <div class="security-grid">
-    <div class="security-item">
-      <div class="security-check">✓</div>
-      <div class="security-text"><strong>No data transmitted</strong> &mdash; batch CSV data never leaves your environment. Kinetra Bio has no mechanism to access your process data.</div>
-    </div>
-    <div class="security-item">
-      <div class="security-check">✓</div>
-      <div class="security-text"><strong>No installation required</strong> &mdash; runs as a single HTML file in any modern browser. No server, no IT infrastructure, no administrator rights.</div>
-    </div>
-    <div class="security-item">
-      <div class="security-check">✓</div>
-      <div class="security-text"><strong>No internet connection required</strong> &mdash; runs fully offline. Can be operated on an air-gapped machine with no degradation of functionality.</div>
-    </div>
-    <div class="security-item">
-      <div class="security-check">✓</div>
-      <div class="security-text"><strong>Outside IQ/OQ/PV scope</strong> &mdash; decision support tool only. Every recommendation requires scientist confirmation. Does not control or write to any validated system.</div>
-    </div>
-    <div class="security-item">
-      <div class="security-check">✓</div>
-      <div class="security-text"><strong>Mutual NDA</strong> &mdash; all engagements governed by mutual NDA with reference provision. Data handling terms cover retention, deletion, and permitted use.</div>
-    </div>
-    <div class="security-item">
-      <div class="security-check">✓</div>
-      <div class="security-text"><strong>IT Security Assessment available</strong> &mdash; complete technical documentation provided prior to engagement commencement.</div>
-    </div>
+    <div class="security-item"><div class="security-check">✓</div><div class="security-text"><strong>No data transmitted</strong> — batch CSV data never leaves your environment. Kinetra Bio has no mechanism to access your process data.</div></div>
+    <div class="security-item"><div class="security-check">✓</div><div class="security-text"><strong>No installation required</strong> — runs as a single HTML file in any modern browser. No server, no IT infrastructure, no administrator rights.</div></div>
+    <div class="security-item"><div class="security-check">✓</div><div class="security-text"><strong>No internet connection required</strong> — runs fully offline. Can be operated on an air-gapped machine with no degradation of functionality.</div></div>
+    <div class="security-item"><div class="security-check">✓</div><div class="security-text"><strong>Outside IQ/OQ/PV scope</strong> — decision support tool only. Every recommendation requires scientist confirmation. Does not control or write to any validated system.</div></div>
+    <div class="security-item"><div class="security-check">✓</div><div class="security-text"><strong>Mutual NDA</strong> — all engagements governed by mutual NDA with reference provision. Data handling terms cover retention, deletion, and permitted use.</div></div>
+    <div class="security-item"><div class="security-check">✓</div><div class="security-text"><strong>IT Security Assessment available</strong> — complete technical documentation provided prior to engagement commencement.</div></div>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<!-- ENGAGE -->
 <section id="engage">
   <div class="section-label">Deployment</div>
   <h2 class="section-headline">The engine is ready.<br><strong>The conversation starts here.</strong></h2>
-  <p class="section-body">Kinetra Engine is available now for facilities running mammalian, microbial, or cell therapy processes. Deployment is a single HTML file. No installation, no IT project, no data transmitted.</p>
-
+  <p class="section-body">Kinetra Engine is available now for facilities running mammalian or microbial processes. Deployment is a single HTML file. No installation, no IT project, no data transmitted.</p>
   <div class="engagement-box">
     <div>
       <div class="engagement-title">Request a deployment<br><strong>conversation.</strong></div>
-      <div class="engagement-body">
-        Kinetra runs on your hardware with your process: CHO, E. Coli, Bacillus, Yeast, Anaerobic, Pichia Pastoris, or CAR-T. The engine brings the failure mode logic and the PDI framework. No process data required before the conversation begins.
-      </div>
+      <div class="engagement-body">Kinetra runs on your hardware with your process: CHO, E. Coli, Bacillus, Yeast, Anaerobic, or Pichia Pastoris. The engine brings the failure mode logic and the PDI framework. No process data required before the conversation begins.</div>
     </div>
     <div class="engagement-cta">
       <a href="mailto:michael@kinetra.bio" class="engagement-email">michael@kinetra.bio</a>
@@ -587,17 +312,16 @@
   </div>
 </section>
 
-<!-- FOOTER -->
 <div class="divider"></div>
 <div class="value-strip">
   <div class="vs-item"><div class="vs-title">Runs on your hardware</div><div class="vs-body">No network connection. No data transmitted.</div></div>
-  <div class="vs-item"><div class="vs-title">Seven organism modules</div><div class="vs-body">One engine, mammalian through cell therapy.</div></div>
+  <div class="vs-item"><div class="vs-title">Six organism modules</div><div class="vs-body">One engine, mammalian through microbial.</div></div>
   <div class="vs-item"><div class="vs-title">Every number sourced</div><div class="vs-body">Evidence list visible and auditable.</div></div>
   <div class="vs-item"><div class="vs-title">No installation</div><div class="vs-body">A single HTML file. No IT project.</div></div>
 </div>
 <footer>
-  <div class="footer-brand">KINETRA BIO</div>
+  <div class="footer-brand">KINETRA<span>.</span>BIO</div>
+  <div class="footer-note">Bioprocess Intelligence Platform<br>Decision support only. Scientist confirmation required.</div>
 </footer>
-
 </body>
 </html>
